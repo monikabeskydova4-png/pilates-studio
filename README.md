@@ -1,4 +1,4 @@
-# pilates-studio
+# pilates-studioX
 Webová stránka Pilates štúdia – školský projekt.
 
 - `index.html` – úvodná stránka

@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Vyberte si z troch skupinových tréningov Pilates a vyskúšajte ukážkovú rezerváciu.">
+    <meta name="description" content="Vyberte si z troch skupinových tréningov Pilates a rezervujte si termín.">
     <title>Tréningy | Pilates Studio</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="stylesheet" href="assets/style.css">
     <script src="assets/booking.js" defer></script>
 </head>
@@ -13,13 +14,10 @@
     <header class="site-header">
         <a class="logo" href="index.html">PILATES STUDIO</a>
         <nav class="site-nav" aria-label="Hlavná navigácia">
-            <a href="studio.html">O štúdiu</a>
+            <a href="index.html">Domov</a>
             <a href="treningy.html" aria-current="page">Tréningy</a>
-            <a href="studio.html#trenerky">Trénerky</a>
-            <a href="studio.html#cennik">Cenník</a>
-            <a href="treningy.html#rezervacia">Rezervácia</a>
-            <a href="studio.html#profil">Profil</a>
-            <a href="studio.html#kontakt">Kontakt</a>
+            <a href="studio.html">O štúdiu</a>
+            <a class="button" href="treningy.html#rezervacia">Rezervovať tréning</a>
         </nav>
     </header>
     <main id="hlavny-obsah">
@@ -35,7 +33,9 @@
                 </div>
                 <div class="training-grid">
                     <article class="training-card">
-                        <img class="training-photo" src="assets/pilates-hero.jpg" alt="Skupinové cvičenie Pilates na podložkách" loading="lazy">
+                      <img class="training-photo" src="assets/999.jpg" alt="Pilates pre začiatočníkov">
+                      
+                    
                         <div class="card-content">
                             <h3>Pilates pre začiatočníkov</h3>
                             <p>Kľudné, názorné a bezpečne vedené cvičenie zamerané na základné pohybové vzorce a techniku.</p>
@@ -47,7 +47,8 @@
                         </div>
                     </article>
                     <article class="training-card">
-                        <img class="training-photo" src="assets/pilates-hero.jpg" alt="Ženy cvičia Pilates na podložkách" loading="lazy">
+                   <img class="training-photo" src="assets/222.jpg" alt="Power Pilates">
+                   
                         <div class="card-content">
                             <h3>Power Pilates</h3>
                             <p>Dynamickejší Pilates s dôrazom na silu, stabilitu jadra a aktívnejšiu vytrvalosť.</p>
@@ -76,22 +77,20 @@
         <section class="section booking" id="rezervacia" aria-labelledby="booking-title">
             <div class="section-inner">
                 <div class="section-heading">
-                    <p class="eyebrow">Ukážková rezervácia</p>
+                    <p class="eyebrow">Rezervácia</p>
                     <h2 id="booking-title">Vyberte si svoj termín</h2>
-                    <p>Prejdite jednotlivé kroky prototypu. Rezervácia sa neodošle ani neuloží.</p>
                 </div>
                 <div class="booking-shell">
                     <ol class="booking-steps" aria-label="Kroky rezervácie">
                         <li data-step-label="1">Tréning</li>
-                        <li data-step-label="2">Trénerka</li>
-                        <li data-step-label="3">Dátum</li>
-                        <li data-step-label="4">Čas</li>
-                        <li data-step-label="5">Účet</li>
-                        <li data-step-label="6">Potvrdenie</li>
+                        <li data-step-label="2">Dátum</li>
+                        <li data-step-label="3">Čas</li>
+                        <li data-step-label="4">Kontaktné údaje</li>
+                        <li data-step-label="5">Potvrdenie</li>
                     </ol>
                     <form id="booking-form" novalidate>
                         <fieldset class="booking-panel" data-booking-step="1">
-                            <legend class="eyebrow">Krok 1 z 6</legend>
+                            <legend class="eyebrow">Krok 1 z 5</legend>
                             <h3>Aký tréning si želáte?</h3>
                             <div class="choice-list">
                                 <label class="choice"><input type="radio" name="training" value="Pilates pre začiatočníkov" required><span><strong>Pilates pre začiatočníkov</strong><small>55 minút · 12 €</small></span></label>
@@ -100,58 +99,48 @@
                             </div>
                         </fieldset>
                         <fieldset class="booking-panel" data-booking-step="2" hidden>
-                            <legend class="eyebrow">Krok 2 z 6</legend>
-                            <h3>Vyberte si trénerku</h3>
-                            <div class="choice-list">
-                                <label class="choice"><input type="radio" name="trainer" value="Sofia" required><span><strong>Sofia</strong><small>Pilates pre začiatočníkov a základná technika.</small></span></label>
-                                <label class="choice"><input type="radio" name="trainer" value="Laura" required><span><strong>Laura</strong><small>Energia, sila a stabilita jadra.</small></span></label>
-                                <label class="choice"><input type="radio" name="trainer" value="Nina" required><span><strong>Nina</strong><small>Mobility, flexibilita a relaxácia.</small></span></label>
-                            </div>
-                        </fieldset>
-                        <fieldset class="booking-panel" data-booking-step="3" hidden>
-                            <legend class="eyebrow">Krok 3 z 6</legend>
+                            <legend class="eyebrow">Krok 2 z 5</legend>
                             <h3>Vyberte dátum</h3>
-                            <p>Kalendár je len ukážkový; neukazuje skutočnú dostupnosť štúdia.</p>
                             <label class="date-field" for="booking-date">Dátum tréningu
                                 <input id="booking-date" name="date" type="date" required>
                             </label>
                         </fieldset>
-                        <fieldset class="booking-panel" data-booking-step="4" hidden>
-                            <legend class="eyebrow">Krok 4 z 6</legend>
+                        <fieldset class="booking-panel" data-booking-step="3" hidden>
+                            <legend class="eyebrow">Krok 3 z 5</legend>
                             <h3>Vyberte čas</h3>
-                            <p>Nasledujúce časy sú ukážkové a nepredstavujú dostupné termíny.</p>
                             <div class="choice-list">
-                                <label class="choice"><input type="radio" name="time" value="09:00" required><span><strong>09:00</strong><small>Ukážkový čas</small></span></label>
-                                <label class="choice"><input type="radio" name="time" value="12:00" required><span><strong>12:00</strong><small>Ukážkový čas</small></span></label>
-                                <label class="choice"><input type="radio" name="time" value="17:00" required><span><strong>17:00</strong><small>Ukážkový čas</small></span></label>
+                                <label class="choice"><input type="radio" name="time" value="09:00" required><span><strong>09:00</strong></span></label>
+                                <label class="choice"><input type="radio" name="time" value="12:00" required><span><strong>12:00</strong></span></label>
+                                <label class="choice"><input type="radio" name="time" value="17:00" required><span><strong>17:00</strong></span></label>
                             </div>
+                        </fieldset>
+                        <fieldset class="booking-panel" data-booking-step="4" hidden>
+                            <legend class="eyebrow">Krok 4 z 5</legend>
+                            <h3>Kontaktné údaje</h3>
+                            <label class="date-field" for="booking-first-name">Meno
+                                <input id="booking-first-name" name="firstName" type="text" autocomplete="given-name" required>
+                            </label>
+                            <label class="date-field" for="booking-last-name">Priezvisko
+                                <input id="booking-last-name" name="lastName" type="text" autocomplete="family-name" required>
+                            </label>
+                            <label class="date-field" for="booking-email">E-mail
+                                <input id="booking-email" name="email" type="email" autocomplete="email" required>
+                            </label>
                         </fieldset>
                         <fieldset class="booking-panel" data-booking-step="5" hidden>
-                            <legend class="eyebrow">Krok 5 z 6</legend>
-                            <h3>Prihlásenie alebo registrácia</h3>
-                            <p>
-                                V tomto prototype sa účet nevyžaduje, pretože rezervácia sa nikam neposiela.
-                                Pri reálnej rezervácii štúdio určí, či bude potrebné prihlásenie alebo registrácia.
-                            </p>
-                            <div class="notice">
-                                Zákaznícke konto zatiaľ nie je napojené. Pokračovaním prejdete do rekapitulácie ukážkovej rezervácie.
-                            </div>
-                        </fieldset>
-                        <fieldset class="booking-panel" data-booking-step="6" hidden>
-                            <legend class="eyebrow">Krok 6 z 6</legend>
+                            <legend class="eyebrow">Krok 5 z 5</legend>
                             <h3>Rekapitulácia</h3>
                             <div class="summary">
                                 <dl>
                                     <dt>Tréning</dt><dd data-summary="training">—</dd>
-                                    <dt>Trénerka</dt><dd data-summary="trainer">—</dd>
                                     <dt>Dátum</dt><dd data-summary="date">—</dd>
                                     <dt>Čas</dt><dd data-summary="time">—</dd>
+                                    <dt>Meno</dt><dd data-summary="firstName">—</dd>
+                                    <dt>Priezvisko</dt><dd data-summary="lastName">—</dd>
+                                    <dt>E-mail</dt><dd data-summary="email">—</dd>
                                     <dt>Cena</dt><dd data-summary="price">—</dd>
                                 </dl>
                             </div>
-                            <p class="notice warm">
-                                Ide iba o ukážku. Potvrdením nevznikne skutočná rezervácia a nikto nedostane vaše údaje.
-                            </p>
                         </fieldset>
                         <div class="booking-actions" id="booking-actions">
                             <button class="button secondary" id="booking-back" type="button" hidden>Späť</button>
@@ -160,8 +149,8 @@
                         <p class="booking-message" id="booking-message" role="status" aria-live="polite"></p>
                     </form>
                     <div class="confirmation" id="booking-confirmation" role="status" tabindex="-1" hidden>
-                        <h3>Ukážka dokončená</h3>
-                        <p>Ďakujeme za vyskúšanie. Toto nebola skutočná rezervácia a termín nebol uložený.</p>
+                        <h3>Ďakujeme za rezerváciu</h3>
+                        <p>Formulár bol úspešne vyplnený.</p>
                         <button class="button secondary" id="booking-restart" type="button">Vyskúšať znova</button>
                     </div>
                 </div>
@@ -169,7 +158,7 @@
         </section>
     </main>
     <footer class="site-footer">
-        <p>Pilates Studio · Ukážkový webový prototyp</p>
+        <p>Pilates Studio · Školský projekt · Rezervácie sa neodosielajú</p>
     </footer>
 </body>
 </html>

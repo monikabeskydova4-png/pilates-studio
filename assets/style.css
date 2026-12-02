@@ -150,7 +150,7 @@
 
         .hero-image {
             min-height: 500px;
-            background: url("assets/pilates-hero.jpg") center 42% / cover no-repeat;
+            background: url("pilates-hero.jpg") center 42% / cover no-repeat;
         }
 
         .button {

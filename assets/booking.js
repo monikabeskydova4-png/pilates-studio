@@ -6,12 +6,26 @@ const form = document.querySelector("#booking-form");
         const message = document.querySelector("#booking-message");
         const confirmation = document.querySelector("#booking-confirmation");
         const dateInput = document.querySelector("#booking-date");
+        const trainingByQuery = {
+            beginner: "Pilates pre začiatočníkov",
+            power: "Power Pilates",
+            relax: "Relax & Stretch"
+        };
+        const trainingInputs = [...form.querySelectorAll('input[name="training"]')];
         let currentStep = 1;
 
         dateInput.min = new Date().toISOString().slice(0, 10);
 
+        function selectTraining(training) {
+            const input = trainingInputs.find((item) => item.value === training);
+            if (!input) return false;
+            input.checked = true;
+            return true;
+        }
+
         function showStep(step) {
             currentStep = step;
+            if (step === 5) updateSummary();
             panels.forEach((panel) => {
                 panel.hidden = Number(panel.dataset.bookingStep) !== step;
             });
@@ -23,25 +37,25 @@ const form = document.querySelector("#booking-form");
                 }
             });
             backButton.hidden = step === 1;
-            nextButton.textContent = step === 6 ? "Potvrdiť ukážku" : "Pokračovať";
+            nextButton.textContent = step === 5 ? "Potvrdiť rezerváciu" : "Pokračovať";
             message.textContent = "";
         }
 
         function validateCurrentStep() {
             const panel = panels[currentStep - 1];
             const requiredInputs = [...panel.querySelectorAll("input[required]")];
-            const missingInput = requiredInputs.find((input) => {
-                if (input.type === "radio") {
-                    return !panel.querySelector(`input[name="${input.name}"]:checked`);
-                }
-                return !input.value || (input.type === "date" && input.value < dateInput.min);
-            });
+            const missingInput = requiredInputs.find((input) =>
+                !input.checkValidity()
+                || (input.type === "date" && input.value < dateInput.min));
 
             if (missingInput) {
-                message.textContent = currentStep === 3 && dateInput.value && dateInput.value < dateInput.min
-                    ? "Vyberte dnešný alebo neskorší dátum."
-                    : "Pred pokračovaním vyberte možnosť.";
+                message.textContent = missingInput.type === "email" && missingInput.validity.typeMismatch
+                    ? "Zadajte platnú e-mailovú adresu."
+                    : currentStep === 2 && dateInput.value && dateInput.value < dateInput.min
+                        ? "Vyberte dnešný alebo neskorší dátum."
+                        : "Vyplňte povinné údaje.";
                 missingInput.focus();
+                missingInput.reportValidity();
                 return false;
             }
             return true;
@@ -56,9 +70,14 @@ const form = document.querySelector("#booking-form");
                 : "—";
 
             document.querySelector('[data-summary="training"]').textContent = selected("training");
-            document.querySelector('[data-summary="trainer"]').textContent = selected("trainer");
             document.querySelector('[data-summary="date"]').textContent = date;
             document.querySelector('[data-summary="time"]').textContent = selected("time");
+            document.querySelector('[data-summary="firstName"]').textContent =
+                form.querySelector('[name="firstName"]').value;
+            document.querySelector('[data-summary="lastName"]').textContent =
+                form.querySelector('[name="lastName"]').value;
+            document.querySelector('[data-summary="email"]').textContent =
+                form.querySelector('[name="email"]').value;
             const prices = {
                 "Pilates pre začiatočníkov": "12 €",
                 "Power Pilates": "14 €",
@@ -69,14 +88,13 @@ const form = document.querySelector("#booking-form");
         }
 
         nextButton.addEventListener("click", () => {
-            if (currentStep === 6) {
+            if (currentStep === 5) {
                 form.hidden = true;
                 confirmation.hidden = false;
                 confirmation.focus();
                 return;
             }
             if (!validateCurrentStep()) return;
-            if (currentStep === 5) updateSummary();
             showStep(currentStep + 1);
             panels[currentStep - 1].querySelector("input, button")?.focus();
         });
@@ -93,22 +111,16 @@ const form = document.querySelector("#booking-form");
 
         document.querySelectorAll("[data-select-training]").forEach((link) => {
             link.addEventListener("click", () => {
-                const input = [...form.querySelectorAll('input[name="training"]')]
-                    .find((item) => item.value === link.dataset.selectTraining);
-                if (input) input.checked = true;
+                selectTraining(link.dataset.selectTraining);
                 showStep(1);
             });
         });
 
-        document.querySelectorAll("[data-select-trainer]").forEach((link) => {
-            link.addEventListener("click", () => {
-                const input = [...form.querySelectorAll('input[name="trainer"]')]
-                    .find((item) => item.value === link.dataset.selectTrainer);
-                if (input) input.checked = true;
-            });
-        });
+        form.addEventListener("submit", (event) => event.preventDefault());
 
-        const selectedTrainer = new URLSearchParams(window.location.search).get("trainer");
-        const trainerInput = [...form.querySelectorAll('input[name="trainer"]')]
-            .find((input) => input.value === selectedTrainer);
-        if (trainerInput) trainerInput.checked = true;
+        const selectedTrainingQuery = new URLSearchParams(window.location.search).get("training");
+        const selectedTraining = trainingByQuery[selectedTrainingQuery]
+            || trainingInputs.find((input) => input.checked)?.value;
+        if (selectedTraining) {
+            selectTraining(selectedTraining);
+        }
