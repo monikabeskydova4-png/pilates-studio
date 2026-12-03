@@ -190,6 +190,60 @@
             padding: 88px 6%;
         }
 
+        .first-visit {
+            background: var(--soft-sage);
+        }
+
+        .first-visit-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .first-visit-card {
+            padding: 26px;
+            border: 1px solid var(--line);
+            background: var(--white);
+        }
+
+        .first-visit-card h3 {
+            margin: 0;
+            font-size: 21px;
+            line-height: 1.25;
+        }
+
+        .first-visit-card p {
+            margin: 10px 0 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .first-visit-card .first-visit-price {
+            margin-top: 14px;
+            color: var(--sage-dark);
+            font-family: var(--serif);
+            font-size: 28px;
+        }
+
+        .first-visit-next {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            margin-top: 32px;
+        }
+
+        .first-visit-next p {
+            max-width: 700px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .first-visit-next .button {
+            flex-shrink: 0;
+        }
+
         .section-inner {
             max-width: 1160px;
             margin: 0 auto;
@@ -714,6 +768,16 @@
             .price-grid,
             .account-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .first-visit-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .first-visit-next {
+                align-items: stretch;
+                flex-direction: column;
+                gap: 18px;
             }
 
             .training-photo {
